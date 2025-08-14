@@ -61,6 +61,86 @@ class SimpleAPITester:
         else:
             return False
 
+    def test_status_endpoints(self):
+        """Test status check endpoints"""
+        # Test POST status
+        test_data = {"client_name": "test_client"}
+        success, response = self.run_test(
+            "Create Status Check",
+            "POST",
+            "api/status",
+            200,
+            data=test_data
+        )
+        
+        if not success:
+            return False
+            
+        # Test GET status
+        success, response = self.run_test(
+            "Get Status Checks",
+            "GET",
+            "api/status",
+            200
+        )
+        
+        if success and isinstance(response, list):
+            print("✅ Status endpoints working correctly")
+            return True
+        else:
+            print("❌ Status GET endpoint failed")
+            return False
+
+    def test_informations_endpoint(self):
+        """Test informations endpoint"""
+        success, response = self.run_test(
+            "Informations Endpoint",
+            "GET",
+            "api/informations",
+            200
+        )
+        
+        if success and isinstance(response, dict) and 'years' in response:
+            years = response['years']
+            if isinstance(years, list) and len(years) > 0:
+                print(f"✅ Informations endpoint returned {len(years)} years")
+                # Check for expected years
+                year_values = [year.get('year') for year in years]
+                expected_years = ['2024-2025', '2022-2023', '2021-2022', '2020-2021', '2019-2020']
+                for expected_year in expected_years:
+                    if expected_year in year_values:
+                        print(f"✅ Found expected year: {expected_year}")
+                    else:
+                        print(f"❌ Missing expected year: {expected_year}")
+                return True
+            else:
+                print("❌ Informations endpoint returned invalid years data")
+                return False
+        else:
+            print("❌ Informations endpoint failed or returned invalid data")
+            return False
+
+    def test_articles_endpoint(self):
+        """Test articles endpoint"""
+        success, response = self.run_test(
+            "Articles Endpoint",
+            "GET",
+            "api/articles",
+            200
+        )
+        
+        if success and isinstance(response, dict) and 'years' in response:
+            years = response['years']
+            if isinstance(years, list):
+                print(f"✅ Articles endpoint returned {len(years)} years")
+                return True
+            else:
+                print("❌ Articles endpoint returned invalid years data")
+                return False
+        else:
+            print("❌ Articles endpoint failed or returned invalid data")
+            return False
+
 def main():
     # Setup
     tester = SimpleAPITester()
