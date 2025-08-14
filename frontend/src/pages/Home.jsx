@@ -96,7 +96,7 @@ export default function Home() {
             </p>
           </div>
           <div>
-            <img src="https://www.lavoielactee.ch/website/images/vert-2.png" alt="Le conseil" className="rounded-xl w-full" />
+            <img src="https://www.lavoielactee.ch/website/images/vide.png" alt="Le conseil" className="rounded-xl w-full" />
           </div>
         </div>
       </section>
