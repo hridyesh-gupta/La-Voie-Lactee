@@ -148,8 +148,11 @@ def main():
     print("🚀 Starting Backend API Tests")
     print("=" * 50)
 
-    # Test root endpoint
+    # Test all endpoints
     root_success = tester.test_root_endpoint()
+    status_success = tester.test_status_endpoints()
+    informations_success = tester.test_informations_endpoint()
+    articles_success = tester.test_articles_endpoint()
 
     # Print results
     print("\n" + "=" * 50)
@@ -158,11 +161,13 @@ def main():
     print(f"Tests passed: {tester.tests_passed}")
     print(f"Success rate: {(tester.tests_passed/tester.tests_run)*100:.1f}%")
     
-    if root_success:
-        print("✅ Backend API is working correctly!")
+    all_success = root_success and status_success and informations_success and articles_success
+    
+    if all_success:
+        print("✅ All Backend APIs are working correctly!")
         return 0
     else:
-        print("❌ Backend API has issues!")
+        print("❌ Some Backend APIs have issues!")
         return 1
 
 if __name__ == "__main__":
