@@ -1,40 +1,72 @@
 import { useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const logoUrl = "https://customer-assets.emergentagent.com/job_lactee-upgrade/artifacts/0li3umt4_ecole-la-voie-lactee2.png";
 
-const NavItem = ({ to, children, onClick }) => (
-  <NavLink
-    to={to}
-    className={({ isActive }) =>
-      `px-3 py-2 rounded-full text-sm font-semibold transition-colors duration-200 ${
-        isActive ? "bg-orange-200 text-amber-900" : "text-slate-700 hover:bg-orange-100"
-      }`
-    }
-    onClick={onClick}
-  >
-    {children}
-  </NavLink>
-);
+const DesktopItem = ({ label, to, items }) => {
+  if (!items || items.length === 0) {
+    return (
+      <NavLink
+        to={to}
+        className={({ isActive }) =>
+          `px-3 py-2 rounded-full text-sm font-semibold transition-colors duration-200 ${
+            isActive ? "bg-orange-200 text-amber-900" : "text-slate-700 hover:bg-orange-100"
+          }`
+        }
+      >
+        {label}
+      </NavLink>
+    );
+  }
+  return (
+    <div className="relative group">
+      <span className="px-3 py-2 rounded-full text-sm font-semibold text-slate-700 group-hover:bg-orange-100 cursor-default inline-flex items-center gap-1">
+        {label}
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 8l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      </span>
+      <div className="absolute left-0 mt-2 w-64 rounded-xl border border-orange-100 bg-white shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition">
+        <div className="py-2">
+          {items.map((it) => (
+            <NavLink key={it.to} to={it.to} className={({ isActive }) => `block px-4 py-2 text-sm ${isActive ? 'bg-orange-50 text-amber-900' : 'text-slate-700 hover:bg-orange-50'}`}>{it.label}</NavLink>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const location = useLocation();
 
-  const tabs = [
-    { label: "Accueil", to: "/" },
-    { label: "Historique", to: "/historique" },
-    { label: "Association", to: "/association" },
-    // The following two are anchors on the home page to match existing sections
-    { label: "Ceintures de niveau", to: "/#ceintures" },
-    { label: "Le conseil", to: "/#conseil" },
+  const menus = [
+    {
+      label: "Présentation",
+      items: [
+        { label: "Principes pédagogiques", to: "/principes-pedagogiques" },
+        { label: "Charte", to: "/charte" },
+        { label: "Historique", to: "/historique" },
+      ],
+    },
+    {
+      label: "Structure de l'école",
+      items: [
+        { label: "L'agencement intérieur", to: "/agencement-interieur" },
+        { label: "Quelle pédagogie", to: "/quelle-pedagogie" },
+        { label: "Quels outils", to: "/quels-outils" },
+      ],
+    },
+    {
+      label: "Activités",
+      items: [
+        { label: "Activités des classes", to: "/activites-des-classes" },
+        { label: "Activités de l'école", to: "/activites-ecole" },
+      ],
+    },
+    { label: "Informations", to: "/informations" },
+    { label: "Articles", to: "/articles" },
+    { label: "Liens", to: "/liens" },
+    { label: "Contact", to: "/contact" },
   ];
-
-  // Close mobile menu on route change
-  if (open && location) {
-    // eslint-disable-next-line no-void
-    void location.pathname;
-  }
 
   return (
     <header className="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-orange-100">
@@ -45,13 +77,13 @@ export default function Navbar() {
             <span className="font-black tracking-wide text-slate-800">La Voie Lactée</span>
           </Link>
           <nav className="hidden md:flex items-center gap-2">
-            {tabs.map(t => (
-              <NavItem key={t.label} to={t.to}>{t.label}</NavItem>
+            {menus.map((m) => (
+              <DesktopItem key={m.label} label={m.label} to={m.to} items={m.items} />
             ))}
           </nav>
           <button
             className="md:hidden inline-flex items-center justify-center rounded-full p-2 text-slate-700 hover:bg-orange-100"
-            onClick={() => setOpen(v => !v)}
+            onClick={() => setOpen((v) => !v)}
             aria-label="Ouvrir le menu"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -62,10 +94,30 @@ export default function Navbar() {
       </div>
       {open && (
         <div className="md:hidden border-t border-orange-100 bg-white">
-          <div className="max-w-6xl mx-auto px-4 py-2 flex flex-col gap-1">
-            {tabs.map(t => (
-              <NavItem key={t.label} to={t.to} onClick={() => setOpen(false)}>{t.label}</NavItem>
-            ))}
+          <div className="max-w-6xl mx-auto px-4 py-3">
+            <ul className="space-y-2">
+              {menus.map((m) => (
+                <li key={m.label}>
+                  {m.items ? (
+                    <details className="group">
+                      <summary className="cursor-pointer text-slate-800 font-semibold py-2 flex items-center justify-between">
+                        {m.label}
+                        <span className="ml-2 text-slate-500 group-open:rotate-180 transition">▾</span>
+                      </summary>
+                      <ul className="pl-3 border-l border-orange-100 ml-2 space-y-1">
+                        {m.items.map((it) => (
+                          <li key={it.to}>
+                            <NavLink to={it.to} onClick={() => setOpen(false)} className="block py-1 text-slate-700">{it.label}</NavLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ) : (
+                    <NavLink to={m.to} onClick={() => setOpen(false)} className="block py-2 text-slate-800 font-semibold">{m.label}</NavLink>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       )}
