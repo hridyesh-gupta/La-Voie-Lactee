@@ -7,7 +7,6 @@ export default function QuellePedagogie() {
         <p>La Voie Lactée a pour référence le plan d'études romand (PER) pour les classes de la 1ère à la 8ème année et accueille des élèves présentant des difficultés du domaine psychique.</p>
         <p>Notre pratique s'inspire de la Pédagogie Freinet et de la Pédagogie Institutionnelle. Nous proposons un cursus sous forme de contrats successifs individualisés, signés par l'élève, les parents et l'équipe enseignante.</p>
         <p>La classe est un lieu où les institutions médiatrices dynamisent le désir d'apprendre et organisent le travail scolaire. Le dispositif institutionnel prévient la violence et assure une place à chacun.</p>
-        <img className="rounded-xl w-full" src="https://www.lavoielactee.ch/website/images/img-3925.jpg" alt="Quelle pédagogie" />
       </div>
     </main>
   );

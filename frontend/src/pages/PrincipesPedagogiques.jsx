@@ -14,7 +14,6 @@ export default function PrincipesPedagogiques() {
           <li>Ayant rencontré des difficultés d'adaptation aux exigences du milieu scolaire et de la vie en société.</li>
           <li>Qui ont besoin d'une prise en charge spécifique pour structurer leur rapport au savoir et construire des compétences.</li>
         </ul>
-        <img className="rounded-xl w-full" src="https://www.lavoielactee.ch/website/images/img-3919.jpg" alt="Principes pédagogiques" />
         <h3 className="font-semibold">La pédagogie et ses outils</h3>
         <ul className="star-list">
           <li>Racines dans la Pédagogie Freinet et la Pédagogie Institutionnelle.</li>

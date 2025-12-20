@@ -11,7 +11,6 @@ export default function QuelsOutils() {
           <li><strong>Projet pédagogique personnalisé</strong> (contrat) établi chaque trimestre.</li>
           <li><strong>Évaluation formatrice</strong> par les ceintures de niveaux.</li>
         </ul>
-        <img className="rounded-xl w-full" src="https://www.lavoielactee.ch/website/images/lois.lvl-002-.jpg" alt="Outils pédagogiques" />
       </div>
     </main>
   );

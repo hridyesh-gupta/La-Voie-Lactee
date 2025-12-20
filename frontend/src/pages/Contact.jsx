@@ -10,8 +10,8 @@ export default function Contact() {
           <p>Email: <a className="text-amber-700" href="mailto:ecole@lavoielactee.ch">ecole@lavoielactee.ch</a></p>
           <a className="inline-block mt-2 px-4 py-2 rounded-full bg-amber-500 text-white font-semibold hover:bg-amber-600" href="https://www.google.ch/maps/place/Voie+Lact%C3%A9e/@46.2308835,6.0651707,1157m" target="_blank" rel="noreferrer">Localiser sur la carte</a>
         </div>
-        <div>
-          <img className="rounded-xl w-full" src="https://www.lavoielactee.ch/website/images/plan-2.png" alt="Plan" />
+        <div className="text-slate-600">
+          <p>Vous pouvez utiliser le lien ci-contre pour ouvrir l'emplacement exact sur Google Maps.</p>
         </div>
       </div>
     </main>

@@ -24,10 +24,6 @@ export default function Historique() {
         <p>En août 2018, notre école s'est installée dans ses nouveaux locaux aux Vergers.</p>
         <p>Depuis le 1er janvier 2019, avec l'arrivée des élèves de l'école publique des Vergers, entrée en vigueur d'une convention de partage et de mise à disposition des locaux publics des Vergers et de ceux de La Voie Lactée.</p>
         <p>En 2021, Monsieur Pierre-Alain Tschudi est nommé président de l'Association.</p>
-        <div className="mt-8 grid sm:grid-cols-2 gap-6">
-          <img className="rounded-xl w-full" src="https://www.lavoielactee.ch/website/images/ancienne-ecole-la-voie-lactee.jpg" alt="Ancienne école La Voie Lactée" />
-          <img className="rounded-xl w-full" src="https://www.lavoielactee.ch/website/images/nouvelle-ecole-la-voie-lactee.jpg" alt="Nouvelle école La Voie Lactée" />
-        </div>
         <p className="mt-8"><a className="text-amber-700 font-semibold hover:underline" href="https://www.lavoielactee.ch/association-la-voie-lactee" target="_blank" rel="noreferrer">Historique de Madame Erica Deuber Ziegler, présidente de l'Association La Voie Lactée de 1999 à 2021</a></p>
       </div>
     </main>

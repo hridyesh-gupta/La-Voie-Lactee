@@ -22,7 +22,6 @@ export default function AgencementInterieur() {
         <ul className="star-list">
           <li>Locaux techniques, jeux, rangement et un grand local polyvalent</li>
         </ul>
-        <img className="rounded-xl w-full" src="https://www.lavoielactee.ch/website/images/les-classes-ecole-la-voie-lactee.jpg" alt="Les classes" />
       </div>
     </main>
   );
