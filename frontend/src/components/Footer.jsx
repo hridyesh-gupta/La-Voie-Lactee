@@ -19,8 +19,7 @@ export default function Footer() {
           <h3 className="font-semibold text-slate-800">Contact</h3>
           <p className="text-sm text-slate-600 mt-2">Écoquartier des Vergers, Meyrin (Genève)</p>
         </div>
-      </div>
-      <div className="border-t border-gray-800 mt-8 pt-8 text-gray-400">
+        <div className="border-t border-gray-800 mt-8 pt-8 text-gray-400">
         <div className="flex flex-col md:flex-row md:justify-between md:items-center text-center md:text-left gap-4">
           
           <p className="text-sm">
@@ -32,15 +31,17 @@ export default function Footer() {
             <strong>
               <a
                 href="https://ai.hridx.tech/"
-                className="text-amber-400 underline underline-offset-4"
+                className="text-red-400 underline underline-offset-4"
               >
-                HridxAI
+                HridxAI...
               </a>
             </strong>
           </span>
 
         </div>
       </div>
+      </div>
+      
     
     </footer>
   );
